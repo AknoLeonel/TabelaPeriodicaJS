@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Missão c — jogo de Relatividade",
+  "short_name": "Missão c",
+  "description": "Treine Relatividade Especial jogando: postulados, dilatação do tempo, contração do espaço e fator de Lorentz.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05060b",
+  "theme_color": "#05060b",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "icons/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icone-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icone.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
