@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Missão c</title>
+  <defs>
+    <radialGradient id="f" cx="70%" cy="10%" r="95%"><stop offset="0" stop-color="#2f5bff" stop-opacity=".85"/><stop offset=".55" stop-color="#0b1030"/><stop offset="1" stop-color="#05060b"/></radialGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe9ff"/><stop offset=".5" stop-color="#3fc8ff"/><stop offset="1" stop-color="#2f5bff"/></linearGradient>
+    <linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfe9ff"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#f)"/>
+  <path d="M-40 230 C 120 40, 420 20, 560 120" fill="none" stroke="url(#a)" stroke-width="10" stroke-opacity=".9"/>
+  <path d="M-40 230 C 120 40, 420 20, 560 120" fill="none" stroke="#3fc8ff" stroke-width="34" stroke-opacity=".18"/>
+  <text x="256" y="372" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="300" fill="url(#l)">c</text>
+</svg>

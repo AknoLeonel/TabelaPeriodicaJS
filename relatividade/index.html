@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Missão c — jogo de Relatividade</title>
+<meta name="description" content="Jogo de treino de Relatividade: postulados de Einstein, dilatação do tempo, contração do espaço e fator de Lorentz. Funciona no celular e instala como aplicativo.">
+<meta name="theme-color" content="#05060b">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Missão c">
+<meta property="og:title" content="Missão c — jogo de Relatividade">
+<meta property="og:description" content="Pilote perto da velocidade da luz e treine dilatação do tempo, contração do espaço e fator de Lorentz.">
+<meta property="og:image" content="https://tabelajs.vercel.app/relatividade/icons/icone-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gEstrela" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#bfe9ff"/><stop offset="1" stop-color="#3fc8ff"/></linearGradient></defs></svg>
+<canvas id="ceu" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"></div>
+
+<div class="app">
+  <header class="topo">
+    <button class="marca" id="ir-inicio" type="button" aria-label="Voltar ao início">
+      <span class="marca-c">c</span><span>Missão&nbsp;c</span>
+    </button>
+    <div class="topo-acoes">
+      <span class="chip-xp" id="chip-xp" title="Sua experiência"><b id="xp">0</b>&nbsp;XP</span>
+      <button class="ico" id="bt-som" type="button" aria-label="Som" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+      </button>
+      <button class="ico" id="bt-formulas" type="button" aria-label="Fórmulas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="palco">
+    <!-- INÍCIO -->
+    <section class="tela on" id="t-inicio" aria-labelledby="h-inicio">
+      <div class="inicio">
+        <p class="sobre">Extensão de treino · Física moderna</p>
+        <h1 id="h-inicio">Viaje perto da <b>velocidade da luz.</b></h1>
+        <p class="lede">Cinco missões curtas sobre a Relatividade de Einstein. Pilote a nave, estique o tempo, encolha o espaço e domine o fator de Lorentz.</p>
+        <div class="cta-linha">
+          <button class="pilula" id="bt-jogar" type="button"><span id="bt-jogar-txt">Iniciar missão</span><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></i></button>
+        </div>
+        <div class="perfil" id="perfil">
+          <div><span class="rot">Patente</span><b id="patente">Cadete</b></div>
+          <div><span class="rot">Estrelas</span><b><span id="estrelas-total">0</span>/15</b></div>
+          <div><span class="rot">Sequência</span><b id="melhor-seq">0</b></div>
+        </div>
+        <button class="instalar" id="bt-instalar" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span><b>Instalar como app</b><small>Abre em tela cheia e funciona sem internet</small></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- MAPA DE MISSÕES -->
+    <section class="tela" id="t-mapa" aria-labelledby="h-mapa">
+      <div class="cab">
+        <p class="sobre">Rota até c</p>
+        <h2 id="h-mapa">Escolha a missão</h2>
+      </div>
+      <ol class="rota" id="rota"></ol>
+    </section>
+
+    <!-- JOGO -->
+    <section class="tela" id="t-jogo" aria-labelledby="h-jogo">
+      <div class="hud">
+        <button class="ico" id="bt-sair" type="button" aria-label="Sair da missão">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="trilha" id="trilha" role="progressbar" aria-label="Progresso da missão" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="trilha-barra"></i></div>
+        <span class="combo" id="combo" aria-live="polite"></span>
+      </div>
+      <h2 class="sr" id="h-jogo">Missão</h2>
+      <div id="etapa"></div>
+    </section>
+
+    <!-- RESULTADO -->
+    <section class="tela" id="t-fim" aria-labelledby="h-fim">
+      <div class="fim">
+        <div class="escudo" aria-hidden="true">
+          <svg viewBox="0 0 120 136" aria-hidden="true"><defs>
+            <linearGradient id="gE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2f3d"/><stop offset=".55" stop-color="#0b0d14"/><stop offset="1" stop-color="#1b1f2b"/></linearGradient>
+            <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd8ff"/><stop offset="1" stop-color="#2f5bff"/></linearGradient>
+            <linearGradient id="gV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9aa3b8"/></linearGradient>
+          </defs>
+          <path d="M60 4l48 16v42c0 32-22 56-48 70C34 118 12 94 12 62V20z" fill="url(#gE)" stroke="url(#gB)" stroke-width="2.5"/>
+          <path d="M60 14l38 12.5V62c0 26-17 46-38 58-21-12-38-32-38-58V26.5z" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+          <path class="visto" d="M38 68l15 15 30-32" fill="none" stroke="url(#gV)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="sobre" id="fim-sobre">Missão concluída</p>
+        <h2 id="h-fim">Boa, piloto!</h2>
+        <div class="estrelas" id="fim-estrelas" role="img" aria-label="Estrelas"></div>
+        <dl class="placar">
+          <div><dt>Acertos</dt><dd id="fim-acertos">0/0</dd></div>
+          <div><dt>XP ganho</dt><dd id="fim-xp">+0</dd></div>
+          <div><dt>Maior sequência</dt><dd id="fim-seq">0</dd></div>
+        </dl>
+        <p class="fim-msg" id="fim-msg"></p>
+        <div class="fim-acoes">
+          <button class="pilula" id="bt-proxima" type="button"><span>Próxima missão</span><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></i></button>
+          <button class="fantasma" id="bt-repetir" type="button">Jogar de novo</button>
+          <button class="fantasma" id="bt-mapa" type="button">Ver missões</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Folha de fórmulas -->
+<dialog class="folha" id="d-formulas" aria-labelledby="h-formulas">
+  <div class="folha-in">
+    <div class="folha-cab"><h2 id="h-formulas">Fórmulas da missão</h2><button class="ico" type="button" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="cartoes">
+      <article><h3>Fator de Lorentz</h3><p class="eq">γ = 1 / √(1 − (v/c)²)</p><p>γ = 1 em repouso e cresce sem limite quando v → c.</p></article>
+      <article><h3>Dilatação do tempo</h3><p class="eq">Δt′ = γ · Δt₀</p><p><b>Δt′</b> tempo dilatado (quem vê passar) · <b>Δt₀</b> tempo próprio (relógio junto dos eventos).</p></article>
+      <article><h3>Contração do espaço</h3><p class="eq">L′ = L₀ / γ = L₀ · √(1 − (v/c)²)</p><p><b>L′</b> comprimento contraído · <b>L₀</b> comprimento próprio. Para v &gt; 0, <b>L′ &lt; L₀</b>.</p></article>
+      <article><h3>Velocidade da luz</h3><p class="eq">c = 299 792 458 m/s</p><p>c ≈ 3 · 10⁸ m/s ≈ 300 000 km/s. É a mesma para todos os observadores inerciais.</p></article>
+      <article><h3>Postulados</h3><p><b>1º</b> As leis da Física são as mesmas em todo referencial inercial (repouso ou MRU).</p><p><b>2º</b> A velocidade da luz no vácuo é constante e independe do movimento entre a fonte e o observador.</p></article>
+      <article><h3>Massa e energia</h3><p class="eq">E = m · c²</p><p>Massa e energia são equivalentes.</p></article>
+    </div>
+  </div>
+</dialog>
+
+<!-- Instalar no iPhone -->
+<dialog class="folha" id="d-ios" aria-labelledby="h-ios">
+  <div class="folha-in">
+    <div class="folha-cab"><h2 id="h-ios">Instalar no iPhone</h2><button class="ico" type="button" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ol class="passos-ios">
+      <li>Toque em <b>Compartilhar</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11v9h12v-9"/></svg> na barra do Safari.</li>
+      <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
+      <li>Toque em <b>Adicionar</b>. O ícone da Missão c aparece junto dos seus apps.</li>
+    </ol>
+  </div>
+</dialog>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="../js/config.js" defer></script>
+<script src="../js/obs.js" defer></script>
+<script src="../js/estudo/relatividade-calc.js" defer></script>
+<script src="conteudo.js" defer></script>
+<script src="jogo.js" defer></script>
+</body>
+</html>
